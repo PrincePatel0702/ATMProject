@@ -1,0 +1,13 @@
+<web-app>
+
+<servlet>
+    <servlet-name>ATMServlet</servlet-name>
+    <servlet-class>com.atm.ATMServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>ATMServlet</servlet-name>
+    <url-pattern>/atm</url-pattern>
+</servlet-mapping>
+
+</web-app>

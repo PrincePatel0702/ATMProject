@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="primary.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="atm.js"></script>
+<style>
+
+    /* Sidebar Container */
+.sidebar {
+  width: 260px;
+  background-color: #1a2a47; /* Deep navy blue */
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+}
+
+/* User Profile Section */
+.user-profile {
+  background-color: #121f36; /* Slightly darker top section */
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-bottom: 2px solid #23395d;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  background-color: #8fa5c7;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  color: #121f36;
+  border: 3px solid #ced8e6;
+  margin-bottom: 10px;
+}
+
+.user-info p {
+  margin: 2px 0;
+  color: #e0e6ed;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Menu Items Section */
+.menu-items {
+  padding: 20px;
+  flex-grow: 1;
+}
+
+.menu-label {
+  color: #8fa5c7;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  letter-spacing: 0.5px;
+}
+
+/* Navigation Buttons */
+.menu-btn {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  color: #e0e6ed;
+  text-decoration: none;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #3b87a8; /* Subtle blue outline */
+  transition: all 0.3s ease;
+}
+
+.menu-btn i {
+  width: 25px;
+  font-size: 18px;
+  margin-right: 10px;
+  text-align: center;
+}
+
+/* Hover State for Inactive Buttons */
+.menu-btn:hover:not(.active) {
+  background-color: rgba(59, 135, 168, 0.2);
+  border-color: #4bd2c7;
+}
+
+/* Active Button State (The Cyan Gradient) */
+.menu-btn.active {
+  background: linear-gradient(90deg, #38edc4, #28d0db);
+  color: #0d1e36; /* Dark text for contrast */
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 0 15px rgba(56, 237, 196, 0.4); /* Glow effect */
+}
+
+/* Bottom Footer (Support) */
+.sidebar-footer {
+  padding: 15px 20px;
+  border-top: 1px solid #23395d;
+}
+
+.support-btn {
+  color: #e0e6ed;
+  text-decoration: none;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.support-btn i {
+  margin-right: 8px;
+}
+    /* Right dashboard area */
+    .dashboard {
+      width: 70%;
+      padding: 20px;
+      background-color: #ecf0f1;
+    }
+
+    .content {
+      display: none;
+    }
+
+    .content.active {
+      display: block;
+    }
+
+    .dash{
+        width: 118%;
+        display: flex;
+        height: 85vh;
+        margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .text-loader {
+            margin-left: 13vh;
+            align-items: center;
+            justify-content: center;
+        font-weight: bold;
+        letter-spacing: 2px;
+        font-size: xx-large;
+        color: black;
+        }
+        .text-loader::after {
+        content: "...";
+        animation: dotsText 1.5s infinite;
+        }
+        @keyframes dotsText {
+        0% { content: ""; }
+        33% { content: "."; }
+        66% { content: ".."; }
+        100% { content: "..."; }
+        }
+
+        #exit p{
+          margin: 10px;
+        }
+
+        #exit{
+          align-items: center;
+          justify-content: center;
+        }
+
+        .loader-box{
+  display:flex;
+  justify-content:left;
+  align-items:center;
+  height:100px;
+  font-size:20px;
+  animation:fade 2s infinite alternate;
+}
+
+@keyframes fade{
+  from{opacity:0.4;}
+  to{opacity:1;}
+}
+  </style>
+</head>
+
+<body class="bg">
+
+    <header>
+            <div class="bank-name">
+                <div class="logo-container">
+                    <div class="head">
+                <img src="logo.png" id="logo">
+                <h1 id="b-name">Credix Bank</h1>
+                </div>
+                <p id="about">About us</p>
+                </div>
+                
+            </div>
+        </header>
+<div class="dash">
+<div class="sidebar">
+  <div class="user-profile">
+    <div class="avatar">
+      <i class="fas fa-user"></i>
+    </div>
+    <div class="user-info">
+      <p class="user-name">Hello! User</p>
+      <p class="account-num">Account: ****</p>
+    </div>
+  </div>
+
+  <div class="menu-items">
+    <p class="menu-label">MAIN MENU</p>
+    
+    <a href="#" class="menu-btn active" onclick="showContent(event, 'withdraw')">
+      <i class="fas fa-money-check-alt"></i> Withdraw
+    </a>
+    
+    <a href="#" class="menu-btn" onclick="showContent(event, 'deposit')">
+      <i class="fas fa-money-bill-wave"></i> Deposit
+    </a>
+    
+    <a href="#" class="menu-btn" onclick="showContent(event, 'balance')">
+      <i class="fas fa-balance-scale"></i> Check Balance
+    </a>
+    
+    <a href="#" class="menu-btn" onclick="showContent(event, 'statement')">
+      <i class="fas fa-file-invoice-dollar"></i> Mini Statement
+    </a>
+    
+    <a href="#" class="menu-btn" onclick="showContent(event, 'exit')">
+      <i class="fas fa-sign-out-alt"></i> Exit
+    </a>
+  </div>
+
+  <div class="sidebar-footer">
+    <a href="#" class="support-btn">
+      <i class="far fa-comment-dots"></i> Support
+    </a>
+  </div>
+</div>
+
+  <!-- Dashboard -->
+  <div class="dashboard">
+    <div id="withdraw" class="box fade active">
+ 
+      <h3>Withdraw</h3>
+      <input type="number" id="withdrawAmt">
+      
+      <button onclick="Enter()" id="enter-btn">Enter Pin</button>
+      <div class="pass hidden">
+        <h3>Enter your pin Here (15 Seconds Timer Start) </h3>
+      <div class="otp-inputs" id="otp-inputs">
+            <input type="text" class="otp-field" maxlength="1" pattern="[0-9]" inputmode="numeric">
+            <input type="text" class="otp-field" maxlength="1" pattern="[0-9]" inputmode="numeric">
+            <input type="text" class="otp-field" maxlength="1" pattern="[0-9]" inputmode="numeric">
+            <input type="text" class="otp-field" maxlength="1" pattern="[0-9]" inputmode="numeric">
+      </div>
+      <button onclick="check()">Withdraw</button>
+      </div>
+    </div>
+    <div id="deposit" class="box fade">
+          <h3>Deposit</h3>
+          <input type="number" id="depositAmt">
+          <button onclick="deposit()">Deposit</button>
+    </div>
+    <div id="balance" class="box fade">
+      <h3>Your currunt Balance</h3>
+      <button onclick="bal()">Show</button>
+      <div id="check"></div>
+    </div>
+    <div id="statement" class="box fade">
+        <button class="mini-btn" onclick="toggleMini()">Mini Statement</button>
+      <div id="miniBox" class="mini-box">
+        <div class="mini-header">
+            <span>Type / Date / Time</span>
+            <span>Amount</span>
+        </div>
+
+        <div id="miniData"></div>
+        </div>
+    </div>
+    <div id="exit" class="box fade">
+      <h2>Exit</h2>
+      <p>You have logged out successfully.</p>
+      <button onclick="logout()">Confirm your log out!</button>
+    </div>
+  </div>
+  </div>
+
+  <script>
+    function showContent(event, id) {
+      // Remove active class from all sidebar links
+      const links = document.querySelectorAll('.sidebar a');
+      links.forEach(link => link.classList.remove('active'));
+
+      // Add active class to clicked link
+      event.target.classList.add('active');
+
+      // Hide all content
+      const contents = document.querySelectorAll('.box');
+      contents.forEach(box => box.classList.remove('active'));
+
+      // Show selected content
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+  </body>
+</html>

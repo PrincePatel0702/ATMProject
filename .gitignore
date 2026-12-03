@@ -1,0 +1,12 @@
+# Compiled Java files
+*.class
+WEB-INF/classes/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local environment secrets
+.env

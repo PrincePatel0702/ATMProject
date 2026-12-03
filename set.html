@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="primary.css">
+<script src="atm.js"></script>
+</head>
+
+<body class="bg">
+
+    <header>
+            <div class="bank-name">
+                <div class="logo-container">
+                    <div class="head">
+                <img src="logo.png" id="logo">
+                <h1 id="b-name">Credix Bank</h1>
+                </div>
+                <p id="about">About us</p>
+                </div>
+                
+            </div>
+        </header>
+<!-- <div class="card fade"> -->
+
+<!-- <h2>ATM Login</h2> -->
+
+<!-- <input type="text" id="ac" placeholder="Account"><br>
+<input type="password" id="pin" placeholder="PIN"><br>
+
+<button onclick="login()">Login</button> -->
+
+    <!-- <h2>Account Login</h2>
+    <input type="text" id="ac" placeholder="Enter Account Number" />
+
+    <input type="password" id="pin" placeholder="Enter PIN" />
+    <div class="buttons">
+    <button onclick="login()">Login</button>
+    <button class="btn-outline" onclick="showSetPin()">Create New Account</button>
+    </div>
+</div> -->
+
+<!-- Set PIN Page (Account Registration)-->
+  <div class="card fade">
+    <h3>Account Number</h3>
+    <input type="text" id="ac" placeholder="Enter Account Number" />
+    <h3>Account Type</h3>
+    <input type="number" id="type" placeholder="1. saving 2. current" />
+    <h3>Old PIN</h3>
+    <input type="password" id="pin" placeholder="Old PIN" />
+    <h3>New PIN</h3>
+    <input type="password" id="newPin" placeholder="Enter New PIN" />
+    <h3>Confirm PIN</h3>
+    <input type="password" id="confirmPin" placeholder="Confirm PIN" />
+    
+    <button onclick="setPin()">Set PIN & Save Account</button>
+    <button class="btn-outline" onclick="window.location.href='http://localhost:8080/ATMProject/account.html'">Back</button>
+  </div>
+</body>
+</html>

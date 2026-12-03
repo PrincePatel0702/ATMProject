@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+ font-family:Arial;
+ text-align:center;
+}
+
+.bg{
+ background:linear-gradient(120deg,#96aedb,#d8e0ec);
+ height:100vh;
+ 
+}
+
+.card{
+ background:white;
+ padding:30px;
+ width:400px;
+ margin:auto;
+ margin-top:50px;
+ border-radius:15px;
+ box-shadow:0 10px 25px rgba(0,0,0,.2);
+ gap: 20px;
+}
+
+.box{
+    display: none;
+   background:white;
+ padding:30px;
+ width:400px;
+ margin:auto;
+ margin-top:120px;
+ border-radius:15px;
+ box-shadow:0 10px 25px rgba(0,0,0,.2);
+ gap: 10px;
+ transition: all 0.5s ease; /* smooth size change */ 
+}
+
+.box.active{
+    display: block;
+}
+
+input{
+    width: 100%;
+    padding: 5px;
+    margin-top: 10px;
+    padding-left: 10px;
+    margin-bottom: 15px;
+    margin-right: 10px;
+    height: 40px;
+    font-size: 1.35rem;
+    border-radius: 20rem;
+    background: #94b0cc;
+    border: none;
+    color: rgb(79, 79, 79);
+    transition: all 0.5s ease-in-out;
+}
+
+input:focus{
+    transform: translateY(-5px);
+    box-shadow: 0 0 10px black;
+}
+
+button{
+ padding:10px 20px;
+ background:#1e3c72;
+ color:white;
+ border:none;
+ border-radius:6px;
+ cursor:pointer;
+ font-size: larger;
+}
+
+button:hover{
+ background:#16325c;
+}
+
+/* animation */
+.fade{
+ animation:fade 1s ease;
+}
+
+@keyframes fade{
+ from{opacity:0; transform:translateY(30px);}
+ to{opacity:1; transform:translateY(0);}
+}
+
+
+.buttons{
+    display: block;
+    gap: 10px;
+}
+
+.hidden{
+    display: none;
+    transform: translateY(0);
+}
+
+
+.mini-btn{
+ padding:12px 25px;
+ background:#0b3c66;
+ color:white;
+ border:none;
+ border-radius:6px;
+ cursor:pointer;
+}
+
+/* Dropdown box */
+.mini-box{
+ width:350px;
+ height:260px;
+ background:#cfd8e3;
+ border-radius:10px;
+ margin-top:15px;
+ overflow-y:auto;
+ display:none;
+ box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+/* Header */
+.mini-header{
+ display:flex;
+ justify-content:space-between;
+ padding:12px;
+ font-weight:bold;
+ background:#294a70;
+ color:white;
+ border-radius:10px 10px 0 0;
+}
+
+/* Transaction card */
+.txn{
+ padding:15px;
+ border-bottom:1px solid #9db0c7;
+ align-items: left;
+ justify-content: left;
+}
+
+.deposit{
+ color:green;
+ font-weight:bold;
+ float:right;
+}
+
+.withdraw{
+ color:red;
+ font-weight:bold;
+ float:right;
+}
+
+#check{
+ background:#cfd8e3;
+ border-radius:10px;
+ margin-top:15px;
+ overflow-y:auto;
+ box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.con{
+    display: flex;
+}
+
+
+
+.otp-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .otp-field {
+            width: 45px;
+            height: 50px;
+            font-size: 1.2rem;
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background-color: #fff;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        /* Highlight border on focus */
+        .otp-field:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(74, 144, 226, 0.3);
+        }
+
+
+/* #withdraw {
+      width: 300px;
+      padding: 20px;
+      border: 2px solid #333;
+      text-align: center;
+      
+      overflow: hidden;
+    } */
+
+    .pass {
+      margin: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+    }
