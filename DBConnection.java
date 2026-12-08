@@ -1,19 +1,24 @@
-package com.atm;
-
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.SQLException;
 
 public class DBConnection {
-    public static Connection getCon() {
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            String url  = System.getenv().getOrDefault("DB_URL",  "jdbc:mysql://localhost:3306/atm_db");
-            String user = System.getenv().getOrDefault("DB_USER", "root");
-            String pass = System.getenv().getOrDefault("DB_PASS", "");
-            return DriverManager.getConnection(url, user, pass);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
+
+    public static Connection getConnection()
+            throws SQLException {
+
+        String url = System.getenv("DB_URL");
+        String user = System.getenv("DB_USER");
+        String password = System.getenv("DB_PASS");
+
+        if (url == null || user == null || password == null) {
+            throw new SQLException(
+                "Database environment variables are missing"
+            );
         }
+
+        return DriverManager.getConnection(
+            url, user, password
+        );
     }
 }
