@@ -16,7 +16,7 @@ public class ATMServlet extends HttpServlet {
   PrintWriter out = res.getWriter();
 
   String action = req.getParameter("action");
-  Connection con = DBConnection.getCon();
+  Connection con = DBConnection.getConnection();
 
   try{
 
